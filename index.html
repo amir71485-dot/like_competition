@@ -1,0 +1,1558 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#060412">
+<title>Like Challenge — How Many Times Can You Click in 60 Seconds?</title>
+<meta name="description" content="Can you break the record? Tap the Like button as many times as possible in 60 seconds! Free online clicking speed challenge — play now and share your score!">
+<meta name="keywords" content="like challenge, clicking game, tap game, click speed test, how fast can you click, online game, like button game">
+<meta name="robots" content="index, follow">
+<meta property="og:title" content="Like Challenge — How Many Likes in 60 Seconds?">
+<meta property="og:description" content="Click the like button as fast as you can! Share your score and challenge your friends 👍">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://likecompetition.online">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Like Challenge — 60 Second Click Game">
+<meta name="twitter:description" content="How many likes can YOU get in 60 seconds? Play free now!">
+<link rel="canonical" href="https://likecompetition.online">
+
+<!-- Google AdSense -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXXXXXXXX" crossorigin="anonymous"></script>
+
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<!-- JSON-LD Schema -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Like Challenge",
+  "url": "https://likecompetition.online",
+  "description": "Click the like button as many times as possible in 60 seconds. Free online clicking speed challenge.",
+  "applicationCategory": "GameApplication",
+  "operatingSystem": "All",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {"@type":"Question","name":"Is Like Competition completely free?","acceptedAnswer":{"@type":"Answer","text":"Yes, Like Competition is 100% free to play. There are no premium features, no paid ranks, and no in-app purchases."}},
+    {"@type":"Question","name":"Does Like Competition work on iPhone and Android?","acceptedAnswer":{"@type":"Answer","text":"Yes, Like Competition is fully optimized for smartphones and tablets, including iPhone, iPad, and Android devices, directly in the browser with no app download needed."}},
+    {"@type":"Question","name":"How is my high score saved?","acceptedAnswer":{"@type":"Answer","text":"Your personal best score is saved automatically in your browser's local storage, so it stays on your device between visits unless you clear your browser data."}},
+    {"@type":"Question","name":"What is the highest possible score?","acceptedAnswer":{"@type":"Answer","text":"There is no hard limit. The fastest recorded human clicking speed is around 14 clicks per second, giving a theoretical maximum near 840 clicks in 60 seconds, though most players score between 100 and 400."}},
+    {"@type":"Question","name":"Can I play on a touchscreen laptop?","acceptedAnswer":{"@type":"Answer","text":"Yes, touchscreen laptops can use multi-finger tapping combined with the Space key for extra clicking power."}},
+    {"@type":"Question","name":"Why does the timer turn red at the end?","acceptedAnswer":{"@type":"Answer","text":"When 10 seconds remain, the timer turns red and flashes as a signal to give a final speed burst before time runs out."}}
+  ]
+}
+</script>
+
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#060412;
+  --surface:#100d22;
+  --border:rgba(255,255,255,0.12);
+  --text:#ffffff;
+  --muted:#b09fd4;
+  --blue:#7c3aed;
+  --blue-l:#a855f7;
+  --red:#ff2d78;
+  --gold:#ffb800;
+  --green:#00e676;
+  --cyan:#00e5ff;
+  --orange:#ff6b00;
+}
+
+html{scroll-behavior:smooth}
+body{
+  font-family:'Space Grotesk',sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  min-height:100vh;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  overflow-x:hidden;
+  position:relative;
+}
+
+body::before{
+  content:'';position:fixed;inset:0;
+  background:
+    radial-gradient(ellipse at 10% 20%,rgba(124,58,237,0.3) 0%,transparent 50%),
+    radial-gradient(ellipse at 90% 15%,rgba(255,45,120,0.25) 0%,transparent 50%),
+    radial-gradient(ellipse at 80% 80%,rgba(0,229,255,0.2) 0%,transparent 50%),
+    radial-gradient(ellipse at 20% 85%,rgba(255,107,0,0.2) 0%,transparent 50%),
+    radial-gradient(ellipse at 50% 50%,rgba(168,85,247,0.1) 0%,transparent 60%);
+  pointer-events:none;z-index:0;
+  animation:bgShift 6s ease-in-out infinite alternate;
+}
+@keyframes bgShift{
+  0%{filter:hue-rotate(0deg);}
+  100%{filter:hue-rotate(30deg);}
+}
+
+/* HEADER NAV */
+.site-header{
+  width:100%;background:rgba(16,13,34,0.95);
+  border-bottom:1px solid rgba(168,85,247,0.2);
+  padding:14px 24px;
+  display:flex;justify-content:space-between;align-items:center;
+  position:sticky;top:0;z-index:100;
+  backdrop-filter:blur(10px);
+}
+.header-logo{
+  font-family:'Syne',sans-serif;font-size:18px;font-weight:900;
+  letter-spacing:.08em;text-transform:uppercase;
+  background:linear-gradient(135deg,#ff2d78,#a855f7,#00e5ff);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+  text-decoration:none;
+}
+.header-logo span{color:var(--blue-l);}
+.header-right{display:flex;align-items:center;gap:18px;}
+.header-nav{display:flex;gap:20px;}
+.header-nav a{
+  color:var(--muted);text-decoration:none;font-size:13px;font-weight:600;
+  letter-spacing:.04em;transition:color .2s;
+}
+.header-nav a:hover{color:#fff;}
+
+/* AD BANNER (below game, fixed small size — never balloons) */
+.ad-top{
+  width:100%;max-width:320px;margin:20px auto 0;
+  padding:0 20px;text-align:center;z-index:10;position:relative;
+}
+.ad-label{font-size:10px;color:rgba(255,255,255,0.2);letter-spacing:.1em;text-transform:uppercase;margin-bottom:4px;}
+.ad-placeholder{
+  background:rgba(255,255,255,0.03);border:1px dashed rgba(255,255,255,0.08);
+  border-radius:8px;
+  display:flex;align-items:center;justify-content:center;
+  color:rgba(255,255,255,0.1);font-size:12px;
+  max-width:300px;max-height:100px;overflow:hidden;margin:0 auto;
+}
+
+/* FLOATING HEARTS BG */
+.hearts-bg{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden;}
+.heart-float{position:absolute;bottom:-50px;font-size:24px;opacity:0;animation:floatUp linear infinite;}
+@keyframes floatUp{
+  0%{transform:translateY(0) rotate(0deg);opacity:0.6;}
+  100%{transform:translateY(-110vh) rotate(20deg);opacity:0;}
+}
+
+/* MAIN CONTAINER */
+.container{
+  position:relative;z-index:10;
+  display:flex;flex-direction:column;align-items:center;
+  gap:0;width:100%;max-width:600px;
+  padding:24px 20px 40px;
+  flex:1;
+}
+
+/* LOGO */
+.logo{
+  font-family:'Syne',sans-serif;font-size:15px;font-weight:800;
+  letter-spacing:.15em;text-transform:uppercase;
+  background:linear-gradient(135deg,#ff2d78,#a855f7,#00e5ff);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+  margin-bottom:24px;
+}
+.logo span{color:var(--blue-l);}
+
+/* HIGH SCORE BADGE */
+.hs-badge{
+  display:inline-flex;align-items:center;gap:6px;
+  background:rgba(255,215,0,0.08);border:1px solid rgba(255,215,0,0.2);
+  border-radius:100px;padding:6px 16px;
+  font-size:13px;color:var(--gold);font-weight:700;
+  margin-bottom:16px;
+}
+
+/* ===== SCREEN 1: COUNTDOWN ===== */
+#screenCountdown{display:flex;flex-direction:column;align-items:center;gap:20px;text-align:center;}
+.countdown-label{font-size:15px;font-weight:600;color:var(--muted);letter-spacing:.1em;text-transform:uppercase;}
+.countdown-number{
+  font-family:'Syne',sans-serif;
+  font-size:clamp(120px,25vw,200px);
+  font-weight:900;line-height:1;
+  background:linear-gradient(135deg,#ff2d78,#a855f7,#00e5ff);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+  animation:countPulse .9s ease-in-out infinite;
+}
+@keyframes countPulse{
+  0%,100%{transform:scale(1);}
+  50%{transform:scale(1.08);}
+}
+.get-ready{font-size:18px;color:var(--muted);font-weight:500;}
+.get-ready strong{color:#fff;}
+
+/* TIPS BOX */
+.tips-box{
+  background:rgba(255,255,255,0.03);border:1px solid var(--border);
+  border-radius:12px;padding:14px 20px;text-align:center;
+  font-size:13px;color:var(--muted);line-height:1.6;margin-top:8px;
+}
+.tips-box strong{color:#fff;}
+
+/* LAST PLAYER BOX */
+.last-player{
+  width:100%;background:rgba(255,59,92,0.07);
+  border:1px solid rgba(255,59,92,0.2);
+  border-radius:14px;padding:14px 20px;
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  margin-top:4px;
+}
+.lp-left{display:flex;align-items:center;gap:10px;}
+.lp-avatar{
+  width:36px;height:36px;border-radius:50%;
+  background:linear-gradient(135deg,#ff3b5c,#ff8c00);
+  display:flex;align-items:center;justify-content:center;
+  font-size:18px;flex-shrink:0;
+}
+.lp-info{text-align:left;}
+.lp-label{font-size:11px;color:var(--muted);font-weight:600;letter-spacing:.06em;text-transform:uppercase;}
+.lp-name{font-size:14px;color:#fff;font-weight:700;margin-top:2px;}
+.lp-score{
+  font-family:'Syne',sans-serif;font-size:26px;font-weight:900;
+  color:var(--red);white-space:nowrap;
+}
+.lp-score span{font-size:12px;color:var(--muted);font-weight:600;display:block;text-align:right;margin-top:2px;}
+
+/* TIME SELECTOR */
+.time-selector{
+  display:flex;gap:10px;width:100%;margin-top:4px;
+}
+.time-btn{
+  flex:1;padding:12px 0;border-radius:12px;
+  font-family:'Syne',sans-serif;font-size:15px;font-weight:800;
+  letter-spacing:.06em;cursor:pointer;border:2px solid var(--border);
+  background:rgba(255,255,255,0.04);color:var(--muted);
+  transition:all .2s;
+}
+.time-btn.active{
+  background:linear-gradient(135deg,#1877f2,#4293ff);
+  border-color:transparent;color:#fff;
+  box-shadow:0 4px 20px rgba(24,119,242,0.35);
+}
+.time-btn:hover:not(.active){background:rgba(255,255,255,0.08);color:#fff;}
+
+/* ===== SCREEN 2: GAME ===== */
+#screenGame{display:none;flex-direction:column;align-items:center;gap:28px;text-align:center;width:100%;}
+
+/* TOP BAR */
+.top-bar{display:flex;justify-content:space-between;align-items:center;width:100%;background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:16px 24px;}
+.top-stat{display:flex;flex-direction:column;align-items:center;gap:4px;}
+.top-stat-label{font-size:11px;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);font-weight:600;}
+.top-stat-value{font-family:'Syne',sans-serif;font-size:28px;font-weight:900;}
+.tv-blue{color:var(--blue-l);}
+.tv-red{color:var(--red);}
+.tv-gold{color:var(--gold);}
+
+/* PROGRESS BAR */
+.progress-wrap{width:100%;height:8px;background:rgba(255,255,255,0.06);border-radius:100px;overflow:hidden;}
+.progress-bar{height:100%;border-radius:100px;background:linear-gradient(90deg,#ff2d78,#a855f7,#00e5ff);transition:width .1s linear;width:100%;}
+
+/* LIKE BUTTON */
+.like-btn-wrap{position:relative;display:flex;flex-direction:column;align-items:center;gap:16px;}
+.like-btn{
+  width:200px;height:200px;border-radius:50%;
+  background:linear-gradient(135deg,#ff2d78,#a855f7,#00e5ff);
+  border:none;cursor:pointer;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;
+  animation:likeGlow 2s ease-in-out infinite;
+  transition:transform .08s ease;
+  -webkit-tap-highlight-color:transparent;
+  user-select:none;
+}
+@keyframes likeGlow{
+  0%{box-shadow:0 0 30px rgba(255,45,120,0.5),0 0 60px rgba(168,85,247,0.3);}
+  33%{box-shadow:0 0 40px rgba(168,85,247,0.6),0 0 80px rgba(0,229,255,0.3);}
+  66%{box-shadow:0 0 40px rgba(0,229,255,0.5),0 0 80px rgba(255,107,0,0.3);}
+  100%{box-shadow:0 0 30px rgba(255,45,120,0.5),0 0 60px rgba(168,85,247,0.3);}
+}
+.like-btn:active{transform:scale(0.88)!important;}
+.like-btn.clicked{transform:scale(0.88);}
+.like-icon{font-size:64px;line-height:1;pointer-events:none;}
+.like-btn-text{font-family:'Syne',sans-serif;font-size:14px;font-weight:800;color:#fff;letter-spacing:.1em;pointer-events:none;}
+
+/* CLICK COUNTER FLOATING */
+.float-count{
+  position:absolute;top:-20px;
+  font-family:'Syne',sans-serif;font-size:22px;font-weight:900;
+  color:#fff;pointer-events:none;
+  animation:floatCount .6s ease forwards;
+  opacity:0;
+}
+@keyframes floatCount{
+  0%{transform:translateY(0);opacity:1;}
+  100%{transform:translateY(-60px);opacity:0;}
+}
+
+.tap-hint{font-size:14px;color:var(--muted);font-weight:500;animation:blink 1.5s ease-in-out infinite;}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.4}}
+
+/* ===== SCREEN 3: RESULT ===== */
+#screenResult{display:none;flex-direction:column;align-items:center;gap:20px;text-align:center;width:100%;}
+
+.result-card{
+  background:var(--surface);border:1px solid var(--border);
+  border-radius:24px;padding:40px 32px;width:100%;
+  position:relative;overflow:hidden;
+}
+.result-card::before{
+  content:'';position:absolute;inset:0;
+  background:radial-gradient(ellipse at 50% 0%,rgba(24,119,242,0.12) 0%,transparent 70%);
+}
+.result-emoji{font-size:56px;margin-bottom:8px;position:relative;}
+.result-title{font-family:'Syne',sans-serif;font-size:20px;font-weight:800;color:var(--muted);margin-bottom:4px;position:relative;letter-spacing:.05em;text-transform:uppercase;}
+.result-score{
+  font-family:'Syne',sans-serif;
+  font-size:clamp(72px,18vw,120px);
+  font-weight:900;line-height:1;
+  background:linear-gradient(135deg,#ff2d78,#a855f7,#00e5ff,#ffb800);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+  position:relative;margin-bottom:4px;
+}
+.result-unit{font-size:16px;color:var(--muted);font-weight:600;margin-bottom:20px;position:relative;}
+.result-unit strong{color:#fff;}
+
+.new-hs{
+  display:inline-flex;align-items:center;gap:6px;
+  background:rgba(255,215,0,0.12);border:1px solid rgba(255,215,0,0.3);
+  border-radius:100px;padding:6px 16px;
+  font-size:13px;color:var(--gold);font-weight:800;
+  margin-bottom:12px;position:relative;
+  animation:pulse 1s ease-in-out infinite;
+}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.6}}
+
+.result-stats{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:0;position:relative;}
+.rs-item{background:rgba(255,255,255,0.04);border:1px solid var(--border);border-radius:12px;padding:14px;}
+.rs-label{font-size:11px;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);margin-bottom:6px;font-weight:600;}
+.rs-value{font-family:'Syne',sans-serif;font-size:22px;font-weight:800;}
+
+/* RANK BADGE */
+.rank-badge{
+  display:inline-flex;align-items:center;gap:8px;
+  padding:10px 24px;border-radius:100px;
+  font-family:'Syne',sans-serif;font-size:14px;font-weight:800;
+  letter-spacing:.06em;text-transform:uppercase;
+}
+.rank-beginner{background:rgba(136,146,164,0.15);color:var(--muted);border:1px solid rgba(136,146,164,0.3);}
+.rank-average{background:rgba(0,200,83,0.15);color:#00c853;border:1px solid rgba(0,200,83,0.3);}
+.rank-fast{background:rgba(255,215,0,0.15);color:#ffd700;border:1px solid rgba(255,215,0,0.3);}
+.rank-insane{background:rgba(255,59,92,0.15);color:#ff3b5c;border:1px solid rgba(255,59,92,0.3);}
+.rank-god{background:linear-gradient(135deg,rgba(255,215,0,0.2),rgba(255,59,92,0.2));color:#ffd700;border:1px solid rgba(255,215,0,0.5);}
+
+/* SHARE MESSAGE */
+.share-text{
+  background:rgba(24,119,242,0.08);border:1px solid rgba(24,119,242,0.2);
+  border-radius:12px;padding:16px 20px;
+  font-size:15px;line-height:1.6;color:var(--muted);
+  font-style:italic;width:100%;
+}
+.share-text strong{color:#fff;font-style:normal;}
+
+/* AD IN RESULT */
+.ad-result{
+  width:100%;max-width:320px;margin:0 auto;text-align:center;
+}
+.ad-result ins{max-width:300px;max-height:100px;overflow:hidden;display:inline-block;}
+
+/* BUTTONS */
+.action-btns{display:flex;flex-direction:column;gap:10px;width:100%;}
+.btn-play-again{
+  background:linear-gradient(135deg,#ff2d78,#a855f7,#00e5ff);
+  color:#fff;border:none;padding:16px 32px;border-radius:50px;
+  font-family:'Syne',sans-serif;font-size:15px;font-weight:800;
+  letter-spacing:.06em;cursor:pointer;
+  box-shadow:0 8px 32px rgba(168,85,247,0.4);
+  transition:transform .2s;
+}
+.btn-play-again:hover{transform:translateY(-2px);}
+.btn-share{
+  background:rgba(255,255,255,0.06);color:#fff;
+  border:1px solid var(--border);padding:14px 32px;border-radius:50px;
+  font-family:'Space Grotesk',sans-serif;font-size:14px;font-weight:600;
+  cursor:pointer;transition:background .2s;
+}
+.btn-share:hover{background:rgba(255,255,255,0.1);}
+
+/* HOW TO PLAY */
+.how-to{
+  width:100%;background:var(--surface);border:1px solid var(--border);
+  border-radius:16px;padding:24px;text-align:left;
+  position:relative;z-index:10;max-width:600px;margin:0 20px;
+}
+.how-to h2{
+  font-family:'Syne',sans-serif;font-size:18px;font-weight:800;
+  color:#fff;margin-bottom:16px;letter-spacing:.04em;
+}
+.how-to-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+.how-step{
+  background:rgba(255,255,255,0.03);border:1px solid var(--border);
+  border-radius:10px;padding:14px;
+}
+.how-step-icon{font-size:24px;margin-bottom:6px;}
+.how-step-title{font-size:13px;font-weight:700;color:#fff;margin-bottom:4px;}
+.how-step-desc{font-size:12px;color:var(--muted);line-height:1.5;}
+
+/* CONFETTI */
+.confetti-piece{
+  position:fixed;width:10px;height:10px;
+  pointer-events:none;z-index:999;
+  animation:confettiFall linear forwards;
+}
+@keyframes confettiFall{
+  0%{transform:translateY(-20px) rotate(0deg);opacity:1;}
+  100%{transform:translateY(100vh) rotate(720deg);opacity:0;}
+}
+
+/* TIME SELECTOR */
+.time-selector{
+  display:flex;gap:12px;margin-top:4px;
+}
+.time-btn{
+  flex:1;padding:12px 0;border-radius:12px;
+  background:rgba(255,255,255,0.04);
+  border:1px solid var(--border);
+  color:var(--muted);font-family:'Syne',sans-serif;
+  font-size:15px;font-weight:800;cursor:pointer;
+  transition:all .2s;letter-spacing:.04em;
+}
+.time-btn:hover{border-color:var(--blue-l);color:#fff;}
+.time-btn.active{
+  background:linear-gradient(135deg,rgba(24,119,242,0.2),rgba(66,147,255,0.2));
+  border-color:var(--blue-l);color:#fff;
+}
+
+/* LIVE FEED */
+.live-feed{
+  width:100%;background:var(--surface);
+  border:1px solid var(--border);border-radius:16px;
+  padding:16px 20px;margin-top:4px;
+}
+.live-feed-title{
+  font-size:12px;font-weight:700;color:var(--muted);
+  letter-spacing:.1em;text-transform:uppercase;
+  margin-bottom:12px;display:flex;align-items:center;gap:6px;
+}
+.live-dot{
+  width:7px;height:7px;border-radius:50%;
+  background:var(--green);
+  animation:livePulse 1.2s ease-in-out infinite;
+  display:inline-block;
+}
+@keyframes livePulse{
+  0%,100%{opacity:1;transform:scale(1);}
+  50%{opacity:.4;transform:scale(.8);}
+}
+.feed-list{display:flex;flex-direction:column;gap:8px;}
+.feed-item{
+  display:flex;align-items:center;justify-content:space-between;
+  font-size:13px;padding:8px 12px;
+  background:rgba(255,255,255,0.03);
+  border-radius:8px;border:1px solid rgba(255,255,255,0.04);
+  animation:feedSlideIn .4s ease;
+}
+@keyframes feedSlideIn{
+  from{opacity:0;transform:translateY(-8px);}
+  to{opacity:1;transform:translateY(0);}
+}
+.feed-name{color:#fff;font-weight:600;}
+.feed-score{
+  font-family:'Syne',sans-serif;font-weight:800;font-size:14px;
+  color:var(--blue-l);
+}
+.feed-rank-mini{font-size:11px;color:var(--muted);}
+
+/* FOOTER */
+footer{
+  width:100%;background:rgba(15,19,32,0.98);
+  border-top:1px solid var(--border);
+  padding:24px 20px;text-align:center;
+  position:relative;z-index:10;margin-top:auto;
+}
+.footer-links{display:flex;justify-content:center;gap:20px;flex-wrap:wrap;margin-bottom:12px;}
+.footer-links a{color:var(--muted);text-decoration:none;font-size:13px;font-weight:600;transition:color .2s;}
+.footer-links a:hover{color:#fff;}
+.footer-copy{font-size:12px;color:rgba(255,255,255,0.2);letter-spacing:.04em;}
+
+/* SOUND TOGGLE */
+.sound-toggle{
+  background:rgba(255,255,255,0.06);border:1px solid var(--border);
+  color:var(--muted);width:34px;height:34px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;cursor:pointer;
+  font-size:15px;transition:all .2s;flex-shrink:0;
+}
+.sound-toggle:hover{color:#fff;border-color:var(--blue-l);}
+
+/* STREAK BADGE */
+.streak-badge{
+  display:inline-flex;align-items:center;gap:6px;
+  background:rgba(255,107,0,0.08);border:1px solid rgba(255,107,0,0.25);
+  border-radius:100px;padding:6px 16px;
+  font-size:13px;color:var(--orange);font-weight:700;
+  margin-bottom:16px;
+}
+.badges-row{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-bottom:8px;}
+
+/* ACHIEVEMENTS */
+.achievements-section{
+  width:100%;background:var(--surface);border:1px solid var(--border);
+  border-radius:16px;padding:20px;text-align:left;
+}
+.achievements-section h3{
+  font-family:'Syne',sans-serif;font-size:15px;font-weight:800;color:#fff;
+  margin-bottom:12px;letter-spacing:.04em;text-align:center;
+}
+.achv-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(78px,1fr));gap:10px;}
+.achv-item{
+  display:flex;flex-direction:column;align-items:center;gap:4px;
+  padding:10px 6px;border-radius:12px;text-align:center;
+  background:rgba(255,255,255,0.03);border:1px solid var(--border);
+  opacity:0.35;filter:grayscale(1);transition:all .3s;
+}
+.achv-item.unlocked{opacity:1;filter:none;background:rgba(255,184,0,0.08);border-color:rgba(255,184,0,0.3);}
+.achv-icon{font-size:22px;}
+.achv-name{font-size:10px;color:var(--muted);font-weight:700;line-height:1.3;}
+.achv-item.unlocked .achv-name{color:#fff;}
+
+/* ACHIEVEMENT TOAST */
+.achv-toast{
+  position:fixed;top:80px;left:50%;transform:translateX(-50%) translateY(-20px);
+  background:linear-gradient(135deg,#1a1530,#241c3f);
+  border:1px solid rgba(255,184,0,0.4);border-radius:14px;
+  padding:12px 20px;display:flex;align-items:center;gap:12px;
+  box-shadow:0 12px 40px rgba(0,0,0,0.5);z-index:200;
+  opacity:0;transition:all .35s ease;pointer-events:none;
+  max-width:90vw;
+}
+.achv-toast.show{opacity:1;transform:translateX(-50%) translateY(0);}
+.achv-toast-icon{font-size:28px;}
+.achv-toast-title{font-size:10px;color:var(--gold);font-weight:800;letter-spacing:.08em;text-transform:uppercase;}
+.achv-toast-name{font-size:14px;color:#fff;font-weight:700;}
+
+/* SCORE CARD DOWNLOAD BUTTON */
+.btn-savecard{
+  background:rgba(0,230,118,0.08);color:#00e676;
+  border:1px solid rgba(0,230,118,0.3);padding:14px 32px;border-radius:50px;
+  font-family:'Space Grotesk',sans-serif;font-size:14px;font-weight:700;
+  cursor:pointer;transition:background .2s;
+}
+.btn-savecard:hover{background:rgba(0,230,118,0.15);}
+
+/* COOKIE CONSENT */
+.cookie-banner{
+  position:fixed;bottom:0;left:0;right:0;z-index:500;
+  background:rgba(10,8,20,0.98);border-top:1px solid rgba(168,85,247,0.3);
+  backdrop-filter:blur(10px);
+  padding:16px 20px;display:flex;align-items:center;gap:16px;
+  flex-wrap:wrap;justify-content:center;
+  transform:translateY(100%);transition:transform .4s ease;
+}
+.cookie-banner.show{transform:translateY(0);}
+.cookie-text{font-size:13px;color:var(--muted);line-height:1.5;max-width:520px;}
+.cookie-text a{color:var(--blue-l);}
+.cookie-btns{display:flex;gap:10px;flex-shrink:0;}
+.cookie-accept{
+  background:linear-gradient(135deg,#ff2d78,#a855f7);color:#fff;border:none;
+  padding:10px 22px;border-radius:50px;font-weight:700;font-size:13px;cursor:pointer;
+}
+.cookie-decline{
+  background:transparent;color:var(--muted);border:1px solid var(--border);
+  padding:10px 22px;border-radius:50px;font-weight:600;font-size:13px;cursor:pointer;
+}
+
+@media(max-width:480px){
+  .like-btn{width:170px;height:170px;}
+  .like-icon{font-size:52px;}
+  .top-stat-value{font-size:22px;}
+  .how-to-grid{grid-template-columns:1fr;}
+  .header-nav{gap:10px;}
+  .header-nav a{font-size:11px;}
+  .achv-grid{grid-template-columns:repeat(auto-fill,minmax(68px,1fr));}
+  .cookie-banner{flex-direction:column;text-align:center;padding:16px;}
+}
+
+@media(min-width:768px){
+  .container{max-width:660px;}
+  .how-to,.achievements-section{max-width:660px;}
+  .like-btn{width:220px;height:220px;}
+  .like-icon{font-size:70px;}
+}
+
+@media(min-width:1024px){
+  .container{max-width:720px;}
+  .how-to,.achievements-section{max-width:720px;}
+  .article-wrap{padding:48px 56px;}
+}
+
+@media(max-width:400px){
+  .header-nav{display:none;}
+}
+
+.like-btn,.time-btn,.like-btn-wrap{touch-action:manipulation;-webkit-user-select:none;user-select:none;}
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="site-header">
+  <a href="/" class="header-logo">Like<span>Competition</span></a>
+  <div class="header-right">
+    <nav class="header-nav">
+      <a href="/about.html">About</a>
+      <a href="/contact.html">Contact</a>
+      <a href="/privacy.html">Privacy</a>
+    </nav>
+    <button class="sound-toggle" id="soundToggle" onclick="toggleSound()" aria-label="Toggle sound" title="Toggle sound">🔊</button>
+  </div>
+</header>
+
+<div class="hearts-bg" id="heartsBg"></div>
+
+<!-- SCREEN 1: COUNTDOWN -->
+<div class="container" id="screenCountdown">
+  <div class="logo">Like<span>Competition</span></div>
+  <div class="hs-badge" id="hsBadgeStart">🏆 Best: <span id="hsStart">0</span> likes</div>
+  <div class="streak-badge" id="streakBadge" style="display:none;">🔥 <span id="streakDays">0</span>-day streak</div>
+
+  <!-- TIME SELECTOR -->
+  <div style="width:100%;text-align:center;">
+    <div style="font-size:12px;font-weight:700;color:var(--muted);letter-spacing:.1em;text-transform:uppercase;margin-bottom:8px;">⏱ Choose Your Time</div>
+    <div class="time-selector">
+      <button class="time-btn" id="btn30" onclick="selectTime(30)">30 sec</button>
+      <button class="time-btn active" id="btn60" onclick="selectTime(60)">60 sec</button>
+    </div>
+  </div>
+
+  <div class="countdown-label">Get Ready...</div>
+  <div class="countdown-number" id="countdownNum">10</div>
+  <div class="get-ready" id="getReadyText">Tap <strong>👍 Like</strong> as many times as you can<br>in <strong>60 seconds!</strong></div>
+  <div class="tips-box">
+    💡 <strong>Pro Tip:</strong> Use multiple fingers on mobile, or click + Space key on desktop for maximum speed!
+  </div>
+
+  <!-- TOP AD (below the fold of the game, so the game itself is always visible first) -->
+  <div class="ad-top">
+    <div class="ad-label">Advertisement</div>
+    <ins class="adsbygoogle ad-placeholder"
+         style="display:inline-block;width:320px;height:50px;"
+         data-ad-client="ca-pub-XXXXXXXXXXXXXXXX"
+         data-ad-slot="XXXXXXXXXX"></ins>
+    <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+  </div>
+
+  <!-- YOUR GAME HISTORY (real, local) -->
+  <div class="live-feed" id="historyBlock" style="display:none;">
+    <div class="live-feed-title">
+      <span class="live-dot"></span> Your Recent Games
+    </div>
+    <div class="feed-list" id="feedList"></div>
+  </div>
+</div>
+
+<!-- SCREEN 2: GAME -->
+<div class="container" id="screenGame">
+  <div class="logo">Like<span>Competition</span></div>
+
+  <div class="top-bar">
+    <div class="top-stat">
+      <div class="top-stat-label">⏱ Time Left</div>
+      <div class="top-stat-value tv-red" id="timerDisplay">60</div>
+    </div>
+    <div class="top-stat">
+      <div class="top-stat-label">👍 Likes</div>
+      <div class="top-stat-value tv-blue" id="likeCount">0</div>
+    </div>
+    <div class="top-stat">
+      <div class="top-stat-label">⚡ Per Sec</div>
+      <div class="top-stat-value tv-gold" id="cpsDisplay">0.0</div>
+    </div>
+  </div>
+
+  <div class="progress-wrap">
+    <div class="progress-bar" id="progressBar"></div>
+  </div>
+
+  <div class="like-btn-wrap">
+    <div class="like-btn" id="likeBtn" onclick="handleLike()">
+      <span class="like-icon">👍</span>
+      <span class="like-btn-text">LIKE!</span>
+    </div>
+  </div>
+
+  <div class="tap-hint">👆 Tap as fast as you can!</div>
+</div>
+
+<!-- SCREEN 3: RESULT -->
+<div class="container" id="screenResult">
+  <div class="logo">Like<span>Competition</span></div>
+
+  <div class="result-card">
+    <div class="result-emoji" id="resultEmoji">🎉</div>
+    <div class="result-title">Your Score</div>
+    <div class="result-score" id="finalScore">0</div>
+    <div class="result-unit">likes in <strong><span id="resultTimeLabel">60</span> seconds</strong></div>
+    <div class="new-hs" id="newHsBadge" style="display:none;">🏆 New High Score!</div>
+
+    <div class="result-stats">
+      <div class="rs-item">
+        <div class="rs-label">⚡ Clicks/sec</div>
+        <div class="rs-value" id="finalCps" style="color:var(--blue-l)">0.0</div>
+      </div>
+      <div class="rs-item">
+        <div class="rs-label">🏆 Best Score</div>
+        <div class="rs-value" id="finalBest" style="color:var(--gold)">0</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="rank-badge" id="rankBadge">—</div>
+
+  <div class="share-text" id="shareText">—</div>
+
+  <div class="achievements-section" id="achvSection">
+    <h3>🏅 Achievements</h3>
+    <div class="achv-grid" id="achvGrid"></div>
+  </div>
+
+  <div class="action-btns">
+    <button class="btn-play-again" onclick="restartGame()">🔄 Play Again!</button>
+    <button class="btn-savecard" onclick="downloadScoreCard()">🖼️ Save Score Card</button>
+    <button class="btn-share" onclick="shareResult()">📤 Share Your Score</button>
+  </div>
+
+  <!-- AD IN RESULT (below the results & buttons, fixed small size) -->
+  <div class="ad-result">
+    <div class="ad-label">Advertisement</div>
+    <ins class="adsbygoogle"
+         style="display:inline-block;width:320px;height:50px;"
+         data-ad-client="ca-pub-XXXXXXXXXXXXXXXX"
+         data-ad-slot="YYYYYYYYYY"></ins>
+    <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+  </div>
+</div>
+
+<!-- HOW TO PLAY SECTION -->
+<div class="how-to" id="howToPlay" style="display:none;">
+  <h2>🎮 How to Play</h2>
+  <div class="how-to-grid">
+    <div class="how-step">
+      <div class="how-step-icon">⏳</div>
+      <div class="how-step-title">Wait for Countdown</div>
+      <div class="how-step-desc">A 10-second countdown starts the game automatically.</div>
+    </div>
+    <div class="how-step">
+      <div class="how-step-icon">👍</div>
+      <div class="how-step-title">Tap Like Fast!</div>
+      <div class="how-step-desc">Click or tap the Like button as many times as possible.</div>
+    </div>
+    <div class="how-step">
+      <div class="how-step-icon">⚡</div>
+      <div class="how-step-title">Beat Your Record</div>
+      <div class="how-step-desc">Your best score is saved. Try to break it every time!</div>
+    </div>
+    <div class="how-step">
+      <div class="how-step-icon">📤</div>
+      <div class="how-step-title">Challenge Friends</div>
+      <div class="how-step-desc">Share your score and see who has the fastest fingers!</div>
+    </div>
+  </div>
+</div>
+
+<!-- SEO ARTICLE SECTION -->
+<div style="width:100%;max-width:780px;margin:40px auto 0;padding:0 20px;position:relative;z-index:10;">
+
+  <!-- Article CSS -->
+  <style>
+  .article-wrap{background:rgba(16,13,34,0.85);border:1px solid rgba(168,85,247,0.15);border-radius:24px;padding:40px 36px;color:#e2d9f3;line-height:1.9;font-size:16px;}
+  .article-wrap h1{font-family:'Syne',sans-serif;font-size:clamp(24px,5vw,36px);font-weight:900;background:linear-gradient(135deg,#ff2d78,#a855f7,#00e5ff);-webkit-background-clip:text;-webkit-text-fill-color:transparent;margin-bottom:16px;line-height:1.2;}
+  .article-wrap h2{font-family:'Syne',sans-serif;font-size:clamp(18px,3.5vw,24px);font-weight:800;color:#fff;margin:36px 0 12px;padding-left:14px;border-left:4px solid;border-image:linear-gradient(180deg,#ff2d78,#a855f7) 1;}
+  .article-wrap h3{font-family:'Syne',sans-serif;font-size:18px;font-weight:700;color:#c4b5fd;margin:24px 0 8px;}
+  .article-wrap p{margin-bottom:16px;color:#c4b5fd;}
+  .article-wrap strong{color:#fff;}
+  .article-wrap ul,.article-wrap ol{padding-left:22px;margin-bottom:16px;}
+  .article-wrap li{margin-bottom:8px;color:#c4b5fd;}
+  .article-wrap .highlight-box{background:linear-gradient(135deg,rgba(255,45,120,0.08),rgba(168,85,247,0.08));border:1px solid rgba(168,85,247,0.25);border-radius:14px;padding:20px 24px;margin:24px 0;}
+  .article-wrap .highlight-box p{margin:0;color:#e2d9f3;}
+  .article-wrap .stat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:16px;margin:24px 0;}
+  .article-wrap .stat-box{background:rgba(255,255,255,0.04);border:1px solid rgba(168,85,247,0.2);border-radius:12px;padding:18px;text-align:center;}
+  .article-wrap .stat-num{font-family:'Syne',sans-serif;font-size:32px;font-weight:900;background:linear-gradient(135deg,#ff2d78,#a855f7);-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
+  .article-wrap .stat-label{font-size:13px;color:#a89bc4;margin-top:4px;}
+  .article-wrap .article-divider{border:none;border-top:1px solid rgba(168,85,247,0.15);margin:32px 0;}
+  @media(max-width:480px){.article-wrap{padding:24px 18px;}}
+  </style>
+
+  <article class="article-wrap">
+
+    <h1>Like Competition — The Ultimate Online Clicking Speed Challenge</h1>
+
+    <p>Welcome to <strong>LikeCompetition.online</strong> — the most exciting free clicking speed game on the internet! If you have ever wondered how fast your fingers really are, this is the perfect place to find out. Our Like Competition game challenges you to click the 👍 Like button as many times as possible within a set time limit — either 30 seconds or 60 seconds. It sounds simple, but once you start, you will quickly realize how addictive and competitive it becomes.</p>
+
+    <p>Whether you are a casual player looking to kill some time, a competitive gamer trying to set a world record, or someone who just loves challenging their friends, Like Competition has something for everyone. Best of all, the game is completely <strong>free to play</strong>, requires no downloads or sign-ups, and works perfectly on both mobile phones and desktop computers.</p>
+
+    <div class="stat-grid">
+      <div class="stat-box"><div class="stat-num">60</div><div class="stat-label">Seconds of action</div></div>
+      <div class="stat-box"><div class="stat-num">5</div><div class="stat-label">Rank levels to unlock</div></div>
+      <div class="stat-box"><div class="stat-num">∞</div><div class="stat-label">Replays — totally free</div></div>
+      <div class="stat-box"><div class="stat-num">450+</div><div class="stat-label">Likes to reach GOD MODE</div></div>
+    </div>
+
+    <hr class="article-divider">
+
+    <h2>What Is Like Competition?</h2>
+
+    <p>Like Competition is a browser-based clicking speed game where your only goal is to tap or click the Like button as fast as humanly possible. The game starts with a 10-second countdown to get you mentally prepared, and then the real challenge begins. Every click counts, every second matters, and every score is recorded so you can always see your personal best.</p>
+
+    <p>The concept is inspired by the social media culture of "liking" posts — something billions of people do every single day. But here, instead of passively scrolling and liking, you are turning that simple action into a high-speed sport. How many likes can YOU get in 60 seconds? 100? 200? 300? Or are you skilled enough to reach the legendary <strong>GOD MODE</strong> status with 450+ clicks?</p>
+
+    <div class="highlight-box">
+      <p>💡 <strong>Did You Know?</strong> The world record for mouse clicking speed is over 14 clicks per second. That means a top-level player can potentially get over 800 clicks in 60 seconds! Can you get anywhere close to that? Try the Like Competition now and find out!</p>
+    </div>
+
+    <h2>How to Play Like Competition</h2>
+
+    <p>Playing Like Competition is incredibly easy — anyone can start within seconds. Here is a step-by-step guide to getting the best score possible:</p>
+
+    <h3>Step 1 — Choose Your Time Mode</h3>
+    <p>Before the game starts, you will see two options at the top: <strong>30 seconds</strong> or <strong>60 seconds</strong>. If you are a beginner or just want a quick game, choose 30 seconds. If you are a serious competitor who wants to rack up the highest score possible, go with the full 60-second challenge. Both modes are equally fun and competitive.</p>
+
+    <h3>Step 2 — Wait for the Countdown</h3>
+    <p>Once you have selected your time mode, a 10-second countdown will appear on screen. Use this time to mentally prepare yourself, position your fingers, and get ready to click at maximum speed. As the countdown gets below 3, it changes color to signal that the game is about to begin — get your fingers ready!</p>
+
+    <h3>Step 3 — Click Like as Fast as You Can</h3>
+    <p>The moment the game starts, tap or click the big 👍 button as rapidly as possible. On mobile, you can use multiple fingers simultaneously to increase your click rate. On a desktop or laptop, you can use your mouse and also press the <strong>Space key</strong> or <strong>Enter key</strong> at the same time for double the clicking power.</p>
+
+    <h3>Step 4 — Track Your Speed in Real Time</h3>
+    <p>While you play, the game shows you three live statistics at the top: your remaining time, your current like count, and your clicks per second (CPS). Watch your CPS — this tells you how fast you are clicking right now. Top players maintain a CPS of 5 or higher throughout the game.</p>
+
+    <h3>Step 5 — See Your Rank and Share Your Score</h3>
+    <p>When the timer hits zero, your final result screen appears. You will see your total like count, your clicks per second average, and your official rank. You can also share your score with friends and challenge them to beat it. Your personal best score is automatically saved so you always know your record to beat next time.</p>
+
+    <hr class="article-divider">
+
+    <h2>The Like Competition Rank System Explained</h2>
+
+    <p>One of the most exciting features of Like Competition is the <strong>rank system</strong>. After each game, you are assigned a rank based on how many likes you achieved. Here is a complete breakdown of every rank and what it means:</p>
+
+    <ul>
+      <li><strong>🐢 Beginner (0–99 likes)</strong> — Everyone starts here! Do not be discouraged if you land in this range on your first try. Your fingers are still warming up. With a bit of practice, you will move up quickly. Focus on your technique — use your index finger and click from the wrist, not just the finger tip.</li>
+      <li><strong>👌 Average (100–199 likes)</strong> — You have got decent clicking speed! You are hitting 1.6 to 3.3 clicks per second on average, which puts you ahead of most casual players. You are ready to start challenging your friends and family to beat your score.</li>
+      <li><strong>⚡ Fast (200–299 likes)</strong> — Now we are talking! Reaching the Fast rank means you are clicking at over 3.3 clicks per second consistently. This is where things get competitive. You are faster than the majority of players and should be proud of this achievement. Keep pushing — the Insane rank is within reach!</li>
+      <li><strong>🔥 Insane (300–449 likes)</strong> — You are seriously fast! Getting into the Insane rank requires exceptional finger speed and stamina. At this level, you are averaging 5 to 7.5 clicks per second. Only a small percentage of players ever reach this rank. If you hit Insane, share your score immediately — most of your friends will be amazed.</li>
+      <li><strong>👑 GOD MODE (450+ likes)</strong> — The ultimate achievement in Like Competition. Reaching GOD MODE means you are among the elite — a clicking speed champion. Achieving 450 or more likes in 60 seconds requires over 7.5 clicks per second sustained for the entire game. If you manage this, you are not just fast — you are legendary.</li>
+    </ul>
+
+    <hr class="article-divider">
+
+    <h2>Tips and Tricks to Get a Higher Score</h2>
+
+    <p>Want to improve your score and climb the ranks faster? Here are some proven tips and techniques that top players use to maximize their like count:</p>
+
+    <h3>Use Multiple Fingers on Mobile</h3>
+    <p>This is the single most effective trick for mobile players. Instead of tapping with just one finger, use two, three, or even four fingers simultaneously on the Like button. Alternate between fingers rhythmically. This can literally double or triple your click rate compared to single-finger tapping. Many top mobile scorers use a "rain drop" technique where fingers tap in rapid succession.</p>
+
+    <h3>Use Space Key + Mouse Click on Desktop</h3>
+    <p>On a computer, you can press the <strong>Space key</strong> and click your mouse at the same time — Like Competition counts both as separate clicks. This "double input" method can significantly boost your CPS. Make sure to hover your mouse over the Like button first, then use your other hand to rapidly tap the Space key while also clicking the mouse.</p>
+
+    <h3>Warm Up Your Fingers First</h3>
+    <p>Just like athletes warm up before a race, your fingers need to be warmed up before maximum clicking speed. Shake your hands, stretch your fingers, and do a few quick tapping exercises on your desk before starting. Cold fingers are slow fingers — warm fingers are fast fingers!</p>
+
+    <h3>Find Your Rhythm</h3>
+    <p>The fastest clickers do not click randomly — they click in a consistent rhythm. Think of it like drumming. Find a beat that you can sustain for the full 60 seconds without losing speed. Clicking as fast as possible for 5 seconds and then slowing down is not as effective as maintaining a steady high-speed rhythm throughout the entire game.</p>
+
+    <h3>Take the 30-Second Mode to Train</h3>
+    <p>Use the 30-second mode as a training ground. Since it is half the time, you can push yourself to click at maximum intensity without worrying about stamina. Check your clicks per second in 30-second mode and try to maintain that same CPS in the full 60-second challenge.</p>
+
+    <h3>Play on a Stable Surface</h3>
+    <p>If you are on mobile, make sure your phone is resting on a flat, stable surface rather than being held in your hand. This allows both hands to be free for tapping and gives you a more stable clicking platform. On desktop, a quality mouse and mouse pad make a noticeable difference in clicking speed.</p>
+
+    <hr class="article-divider">
+
+    <h2>Why Is Clicking Speed Important?</h2>
+
+    <p>You might wonder — why does clicking speed even matter outside of a fun game? As it turns out, fast clicking has several real-world applications and benefits:</p>
+
+    <h3>Gaming Performance</h3>
+    <p>In competitive games like Minecraft PvP, first-person shooters, and real-time strategy games, clicking speed can be a genuine competitive advantage. A higher CPS means faster attacks, quicker responses, and better overall game performance. Many professional gamers regularly train their clicking speed using tools like Like Competition.</p>
+
+    <h3>Finger Dexterity and Coordination</h3>
+    <p>Clicking exercises improve fine motor skills, finger coordination, and hand-eye synchronization. This is especially beneficial for musicians, typists, surgeons, and anyone whose profession requires precise hand movements. Regular speed clicking is essentially a finger workout.</p>
+
+    <h3>Reaction Time Training</h3>
+    <p>The act of clicking rapidly also trains your brain's reaction time and your ability to maintain focus under pressure. When the timer is running and you are trying to click as fast as possible, your concentration level goes through the roof. This kind of focused, rapid-response exercise can actually help improve your overall mental alertness.</p>
+
+    <h3>Stress Relief and Fun</h3>
+    <p>Sometimes you just need to tap something really fast to release stress! Like Competition provides a fun, harmless, and oddly satisfying way to let off steam. The repetitive clicking motion combined with the excitement of watching your score go up has a surprisingly calming and therapeutic effect for many players.</p>
+
+    <hr class="article-divider">
+
+    <h2>Like Competition vs Other Clicking Games</h2>
+
+    <p>There are many clicking speed tests and games available online, so what makes Like Competition stand out from the rest?</p>
+
+    <h3>More Fun Than a Basic CPS Test</h3>
+    <p>Traditional clicks-per-second tests just show you a number — there is no story, no rank, no personality. Like Competition turns the same concept into a real game experience with a countdown, live statistics, floating animations, confetti explosions, a rank system, and a shareable score. It feels like a game, not a test.</p>
+
+    <h3>Works Perfectly on Mobile</h3>
+    <p>Many clicking games are designed only for desktop with a mouse. Like Competition is fully optimized for mobile devices, with a large touch-friendly Like button, support for multi-finger tapping, and a responsive design that looks great on any screen size.</p>
+
+    <h3>No Sign-Up Required</h3>
+    <p>You do not need to create an account, give an email address, or download anything. Just open the website and start playing instantly. Your high score is saved automatically on your device so you always remember your personal best.</p>
+
+    <h3>Live Player Feed</h3>
+    <p>Like Competition shows you a live feed of recent player scores, so you always know what kind of competition you are up against. Seeing other players hitting 300, 340, or 360 likes gives you a target to aim for and keeps the competitive spirit alive.</p>
+
+    <hr class="article-divider">
+
+    <h2>Challenge Your Friends and Go Viral</h2>
+
+    <p>One of the best features of Like Competition is how easy it is to challenge your friends. After completing a game, simply tap the <strong>"Share Your Score"</strong> button. On mobile, this opens the native share menu so you can instantly send your score to WhatsApp, Instagram, TikTok, Twitter, Facebook, or any other platform. On desktop, your score message is copied to the clipboard so you can paste it anywhere.</p>
+
+    <p>Like Competition challenges spread quickly because they tap into a universal human drive — the desire to compete and to prove you are better than your friends at something. When someone sees your score, they almost always want to try and beat it. This creates a natural viral loop that keeps bringing new players to the game.</p>
+
+    <div class="highlight-box">
+      <p>🏆 <strong>Pro Challenge Idea:</strong> Screenshot your result screen showing your rank badge and score, post it on Instagram or WhatsApp status, and dare your friends to beat it. Tag the post with #LikeCompetition to join the global community of players!</p>
+    </div>
+
+    <h2>Frequently Asked Questions</h2>
+
+    <h3>Is Like Competition completely free?</h3>
+    <p>Yes, Like Competition is 100% free to play. There are no premium features, no paid ranks, and no in-app purchases. Every feature — including the rank system, high score saving, and score sharing — is available to all players at no cost.</p>
+
+    <h3>Does Like Competition work on iPhone and Android?</h3>
+    <p>Absolutely! Like Competition is fully optimized for all smartphones and tablets. It works on iPhone, iPad, Android phones, Android tablets, and any device with a modern web browser. No app download is needed — just open the website in your browser and start playing.</p>
+
+    <h3>How is my high score saved?</h3>
+    <p>Your personal best score is saved automatically in your browser's local storage. This means it stays on your device even if you close the browser or turn off your phone. However, if you clear your browser data or switch to a different device, your saved score will be reset.</p>
+
+    <h3>What is the highest possible score?</h3>
+    <p>Theoretically, there is no hard limit to how many likes you can get. The maximum score depends entirely on your clicking speed and endurance. The fastest human clicking speed ever recorded is around 14 clicks per second, which would give a theoretical maximum of 840 clicks in 60 seconds. However, sustaining that speed for a full minute is extremely difficult. Most players fall in the 100–400 range.</p>
+
+    <h3>Can I play Like Competition on a touchscreen laptop?</h3>
+    <p>Yes! If you have a touchscreen laptop or 2-in-1 device, you can use the touchscreen for multi-finger tapping while also using the keyboard's Space key for extra clicks. This combination can give you a significant advantage over players using only a mouse or only touchscreen.</p>
+
+    <h3>Why does the timer turn red at the end?</h3>
+    <p>When there are 10 seconds remaining, the timer turns red and starts flashing as a warning signal. This is your cue to give everything you have got for the final 10 seconds. Many experienced players save a burst of energy for this final sprint — it can make the difference between ranks!</p>
+
+    <hr class="article-divider">
+
+    <h2>Start Playing Like Competition Right Now!</h2>
+
+    <p>You have read everything there is to know about Like Competition — now it is time to prove yourself. Scroll back up, choose your time mode (30 or 60 seconds), wait for the countdown, and start clicking that 👍 button as fast as your fingers will allow.</p>
+
+    <p>Remember: your first score is never your best score. The more you play, the better your technique becomes, the faster your fingers get, and the higher your rank climbs. Start as a Beginner today — come back tomorrow as a champion.</p>
+
+    <p><strong>Good luck. May your fingers be fast and your rank be GOD MODE. 👑</strong></p>
+
+  </article>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-links">
+    <a href="/">Home</a>
+    <a href="/about.html">About</a>
+    <a href="/contact.html">Contact</a>
+    <a href="/privacy.html">Privacy Policy</a>
+    <a href="/terms.html">Terms</a>
+  </div>
+  <div class="footer-copy">© 2026 LikeCompetition.online — Free Online Click Speed Challenge</div>
+</footer>
+
+<!-- COOKIE CONSENT -->
+<div class="cookie-banner" id="cookieBanner">
+  <div class="cookie-text">
+    🍪 We use cookies and similar technologies to run this game, remember your scores, and show relevant ads via Google AdSense. By continuing, you agree to our <a href="/privacy.html">Privacy Policy</a>.
+  </div>
+  <div class="cookie-btns">
+    <button class="cookie-decline" onclick="handleCookieChoice(false)">Decline</button>
+    <button class="cookie-accept" onclick="handleCookieChoice(true)">Accept</button>
+  </div>
+</div>
+
+<!-- ACHIEVEMENT TOAST -->
+<div class="achv-toast" id="achvToast">
+  <div class="achv-toast-icon" id="achvToastIcon">🏅</div>
+  <div>
+    <div class="achv-toast-title">Achievement Unlocked</div>
+    <div class="achv-toast-name" id="achvToastName">—</div>
+  </div>
+</div>
+
+<script>
+// ===== STATE =====
+let likes = 0;
+let selectedTime = 60;
+let timeLeft = 60;
+let gameTimer = null;
+let gameStarted = false;
+let startTime = null;
+let highScore = parseInt(localStorage.getItem('lc_hs') || '0');
+
+// ===== SOUND SYSTEM (Web Audio API - no files needed) =====
+const AudioCtx = window.AudioContext || window.webkitAudioContext;
+let audioCtx = null;
+
+function getAudio() {
+  if (!soundOn) throw new Error('muted');
+  if (!audioCtx) audioCtx = new AudioCtx();
+  return audioCtx;
+}
+
+// Like button click sound — soft "pop" with rising pitch
+function playLikeSound() {
+  try {
+    const ctx = getAudio();
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+    osc.connect(gain);
+    gain.connect(ctx.destination);
+    // Vary pitch slightly each click for liveliness
+    const baseFreq = 520 + Math.random() * 180;
+    osc.frequency.setValueAtTime(baseFreq, ctx.currentTime);
+    osc.frequency.exponentialRampToValueAtTime(baseFreq * 1.6, ctx.currentTime + 0.06);
+    osc.type = 'sine';
+    gain.gain.setValueAtTime(0.18, ctx.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.12);
+    osc.start(ctx.currentTime);
+    osc.stop(ctx.currentTime + 0.12);
+  } catch(e){}
+}
+
+// Every 10 likes — milestone "ding ding"
+function playMilestoneSound() {
+  try {
+    const ctx = getAudio();
+    [0, 0.12, 0.24].forEach((delay, i) => {
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.frequency.setValueAtTime([880, 1100, 1320][i], ctx.currentTime + delay);
+      osc.type = 'triangle';
+      gain.gain.setValueAtTime(0.15, ctx.currentTime + delay);
+      gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + delay + 0.2);
+      osc.start(ctx.currentTime + delay);
+      osc.stop(ctx.currentTime + delay + 0.2);
+    });
+  } catch(e){}
+}
+
+// Button click sound — short tick
+function playBtnSound() {
+  try {
+    const ctx = getAudio();
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+    osc.connect(gain);
+    gain.connect(ctx.destination);
+    osc.frequency.setValueAtTime(800, ctx.currentTime);
+    osc.frequency.exponentialRampToValueAtTime(400, ctx.currentTime + 0.08);
+    osc.type = 'square';
+    gain.gain.setValueAtTime(0.08, ctx.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.08);
+    osc.start(ctx.currentTime);
+    osc.stop(ctx.currentTime + 0.08);
+  } catch(e){}
+}
+
+// Game over — victory fanfare
+function playGameOverSound() {
+  try {
+    const ctx = getAudio();
+    const notes = [523, 659, 784, 1047];
+    notes.forEach((freq, i) => {
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.frequency.setValueAtTime(freq, ctx.currentTime + i * 0.15);
+      osc.type = 'triangle';
+      gain.gain.setValueAtTime(0.15, ctx.currentTime + i * 0.15);
+      gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + i * 0.15 + 0.25);
+      osc.start(ctx.currentTime + i * 0.15);
+      osc.stop(ctx.currentTime + i * 0.15 + 0.25);
+    });
+  } catch(e){}
+}
+
+// Countdown beep
+function playCountdownBeep(last3) {
+  try {
+    const ctx = getAudio();
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+    osc.connect(gain);
+    gain.connect(ctx.destination);
+    osc.frequency.setValueAtTime(last3 ? 1200 : 700, ctx.currentTime);
+    osc.type = 'sine';
+    gain.gain.setValueAtTime(0.12, ctx.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.1);
+    osc.start(ctx.currentTime);
+    osc.stop(ctx.currentTime + 0.1);
+  } catch(e){}
+}
+
+// Add btn sound to all buttons except like btn
+document.querySelectorAll('button:not(#likeBtn), .time-btn').forEach(btn => {
+  btn.addEventListener('click', playBtnSound);
+});
+
+// Show high score on load
+function updateHsDisplay() {
+  document.getElementById('hsStart').textContent = highScore;
+}
+updateHsDisplay();
+
+// ===== TIME SELECTOR =====
+function selectTime(sec) {
+  selectedTime = sec;
+  timeLeft = sec;
+  document.getElementById('btn30').classList.toggle('active', sec === 30);
+  document.getElementById('btn60').classList.toggle('active', sec === 60);
+  document.getElementById('getReadyText').innerHTML =
+    `Tap <strong>👍 Like</strong> as many times as you can<br>in <strong>${sec} seconds!</strong>`;
+  document.getElementById('timerDisplay').textContent = sec;
+}
+
+// ===== YOUR REAL GAME HISTORY (localStorage, honest data) =====
+function getHistory() {
+  try { return JSON.parse(localStorage.getItem('lc_history') || '[]'); }
+  catch(e){ return []; }
+}
+function saveHistoryEntry(score, time, cps) {
+  const hist = getHistory();
+  hist.unshift({ score, time, cps, date: Date.now() });
+  while(hist.length > 10) hist.pop();
+  localStorage.setItem('lc_history', JSON.stringify(hist));
+  renderHistory();
+}
+function renderHistory() {
+  const hist = getHistory();
+  const block = document.getElementById('historyBlock');
+  const list = document.getElementById('feedList');
+  if(!hist.length) { block.style.display = 'none'; return; }
+  block.style.display = 'block';
+  list.innerHTML = '';
+  hist.slice(0,5).forEach((h, i) => {
+    const item = document.createElement('div');
+    item.className = 'feed-item';
+    item.style.animationDuration = i === 0 ? '.4s' : '0s';
+    const d = new Date(h.date);
+    const when = d.toLocaleDateString(undefined,{month:'short',day:'numeric'});
+    item.innerHTML = `
+      <div><span class="feed-name">You 🎯</span> <span class="feed-rank-mini">${when} · ${h.time}s</span></div>
+      <div class="feed-score">👍 ${h.score}</div>
+    `;
+    list.appendChild(item);
+  });
+}
+renderHistory();
+
+// ===== SOUND TOGGLE =====
+let soundOn = localStorage.getItem('lc_sound') !== 'off';
+function updateSoundIcon() {
+  document.getElementById('soundToggle').textContent = soundOn ? '🔊' : '🔇';
+}
+function toggleSound() {
+  soundOn = !soundOn;
+  localStorage.setItem('lc_sound', soundOn ? 'on' : 'off');
+  updateSoundIcon();
+}
+updateSoundIcon();
+
+// ===== DAILY STREAK =====
+function updateStreak() {
+  const today = new Date().toDateString();
+  const last = localStorage.getItem('lc_last_play_date');
+  let streak = parseInt(localStorage.getItem('lc_streak') || '0');
+  if(last === today) {
+    // already counted today
+  } else {
+    const yesterday = new Date(Date.now() - 86400000).toDateString();
+    streak = (last === yesterday) ? streak + 1 : 1;
+    localStorage.setItem('lc_streak', streak);
+    localStorage.setItem('lc_last_play_date', today);
+  }
+  if(streak >= 2) {
+    document.getElementById('streakBadge').style.display = 'inline-flex';
+    document.getElementById('streakDays').textContent = streak;
+  }
+  return streak;
+}
+
+// ===== ACHIEVEMENTS =====
+const ACHIEVEMENTS = [
+  { id:'first', icon:'🎬', name:'First Click', test:(s)=> s.gamesPlayed >= 1 },
+  { id:'hundred', icon:'💯', name:'100 Club', test:(s)=> s.bestScore >= 100 },
+  { id:'fast', icon:'⚡', name:'Fast Rank', test:(s)=> s.bestScore >= 200 },
+  { id:'insane', icon:'🔥', name:'Insane Rank', test:(s)=> s.bestScore >= 300 },
+  { id:'god', icon:'👑', name:'GOD MODE', test:(s)=> s.bestScore >= 450 },
+  { id:'five', icon:'🎮', name:'5 Games', test:(s)=> s.gamesPlayed >= 5 },
+  { id:'twenty', icon:'🏋️', name:'20 Games', test:(s)=> s.gamesPlayed >= 20 },
+  { id:'streak3', icon:'🔥', name:'3-Day Streak', test:(s)=> s.streak >= 3 },
+  { id:'streak7', icon:'🌟', name:'7-Day Streak', test:(s)=> s.streak >= 7 },
+  { id:'cps8', icon:'🚀', name:'8+ CPS', test:(s)=> s.bestCps >= 8 },
+];
+function getUnlocked() {
+  try { return JSON.parse(localStorage.getItem('lc_achv') || '[]'); }
+  catch(e){ return []; }
+}
+function checkAchievements(cps) {
+  const gamesPlayed = parseInt(localStorage.getItem('lc_games') || '0') + 1;
+  localStorage.setItem('lc_games', gamesPlayed);
+  const bestCps = Math.max(parseFloat(localStorage.getItem('lc_best_cps') || '0'), cps);
+  localStorage.setItem('lc_best_cps', bestCps);
+  const streak = updateStreak();
+  const state = { gamesPlayed, bestScore: highScore, bestCps, streak };
+
+  let unlocked = getUnlocked();
+  const newlyUnlocked = [];
+  ACHIEVEMENTS.forEach(a => {
+    if(!unlocked.includes(a.id) && a.test(state)) {
+      unlocked.push(a.id);
+      newlyUnlocked.push(a);
+    }
+  });
+  localStorage.setItem('lc_achv', JSON.stringify(unlocked));
+  renderAchievements(unlocked);
+  queueToasts(newlyUnlocked);
+}
+function renderAchievements(unlocked) {
+  const grid = document.getElementById('achvGrid');
+  grid.innerHTML = ACHIEVEMENTS.map(a => `
+    <div class="achv-item ${unlocked.includes(a.id)?'unlocked':''}">
+      <div class="achv-icon">${a.icon}</div>
+      <div class="achv-name">${a.name}</div>
+    </div>
+  `).join('');
+}
+function queueToasts(list) {
+  if(!list.length) return;
+  let i = 0;
+  function showNext() {
+    if(i >= list.length) return;
+    const a = list[i++];
+    const toast = document.getElementById('achvToast');
+    document.getElementById('achvToastIcon').textContent = a.icon;
+    document.getElementById('achvToastName').textContent = a.name;
+    toast.classList.add('show');
+    setTimeout(()=>{
+      toast.classList.remove('show');
+      setTimeout(showNext, 400);
+    }, 2200);
+  }
+  setTimeout(showNext, 900);
+}
+renderAchievements(getUnlocked());
+
+// ===== SCORE CARD DOWNLOAD (canvas) =====
+function downloadScoreCard() {
+  const cps = (likes / selectedTime).toFixed(1);
+  const rankText = document.getElementById('rankBadge').textContent;
+  const c = document.createElement('canvas');
+  c.width = 800; c.height = 800;
+  const ctx = c.getContext('2d');
+  const grad = ctx.createLinearGradient(0,0,800,800);
+  grad.addColorStop(0,'#100d22'); grad.addColorStop(1,'#1a1030');
+  ctx.fillStyle = grad; ctx.fillRect(0,0,800,800);
+  ctx.textAlign = 'center';
+  ctx.fillStyle = '#a855f7';
+  ctx.font = '700 26px sans-serif';
+  ctx.fillText('LIKE COMPETITION', 400, 110);
+  ctx.fillStyle = '#fff';
+  ctx.font = '900 200px sans-serif';
+  ctx.fillText(likes, 400, 400);
+  ctx.fillStyle = '#b09fd4';
+  ctx.font = '600 28px sans-serif';
+  ctx.fillText(`likes in ${selectedTime} seconds`, 400, 460);
+  ctx.fillStyle = '#ffb800';
+  ctx.font = '800 30px sans-serif';
+  ctx.fillText(rankText, 400, 540);
+  ctx.fillStyle = '#00e5ff';
+  ctx.font = '600 24px sans-serif';
+  ctx.fillText(`${cps} clicks/sec`, 400, 590);
+  ctx.fillStyle = '#7c6a94';
+  ctx.font = '500 20px sans-serif';
+  ctx.fillText('likecompetition.online', 400, 720);
+  const link = document.createElement('a');
+  link.download = 'my-like-competition-score.png';
+  link.href = c.toDataURL('image/png');
+  link.click();
+}
+
+// ===== COOKIE CONSENT =====
+function initCookieBanner() {
+  if(!localStorage.getItem('lc_cookie_choice')) {
+    setTimeout(()=> document.getElementById('cookieBanner').classList.add('show'), 1200);
+  }
+}
+function handleCookieChoice(accepted) {
+  localStorage.setItem('lc_cookie_choice', accepted ? 'accepted' : 'declined');
+  document.getElementById('cookieBanner').classList.remove('show');
+}
+initCookieBanner();
+
+// ===== FLOATING HEARTS =====
+function createFloatingHeart() {
+  const hb = document.getElementById('heartsBg');
+  const h = document.createElement('div');
+  h.className = 'heart-float';
+  h.textContent = ['❤️','💙','💛','💚','💜','🧡','🤍'][Math.floor(Math.random()*7)];
+  h.style.left = Math.random()*100 + '%';
+  h.style.fontSize = (16+Math.random()*20) + 'px';
+  h.style.animationDuration = (6+Math.random()*8) + 's';
+  h.style.animationDelay = (Math.random()*3) + 's';
+  hb.appendChild(h);
+  setTimeout(()=>h.remove(), 14000);
+}
+setInterval(createFloatingHeart, 800);
+
+// ===== COUNTDOWN =====
+let countVal = 10;
+const countEl = document.getElementById('countdownNum');
+
+function runCountdown() {
+  document.getElementById('howToPlay').style.display = 'none';
+  const interval = setInterval(() => {
+    countVal--;
+    if(countVal <= 0) {
+      clearInterval(interval);
+      startGame();
+    } else {
+      countEl.textContent = countVal;
+      playCountdownBeep(countVal <= 3);
+      if(countVal <= 3) {
+        countEl.style.background = 'linear-gradient(135deg,#ff2d78,#ffb800)';
+        countEl.style.webkitBackgroundClip = 'text';
+      }
+    }
+  }, 1000);
+}
+
+// ===== START GAME =====
+function startGame() {
+  document.getElementById('screenCountdown').style.display = 'none';
+  const sg = document.getElementById('screenGame');
+  sg.style.display = 'flex';
+  gameStarted = true;
+  startTime = Date.now();
+
+  gameTimer = setInterval(() => {
+    timeLeft--;
+    document.getElementById('timerDisplay').textContent = timeLeft;
+
+    const pct = (timeLeft / selectedTime) * 100;
+    document.getElementById('progressBar').style.width = pct + '%';
+
+    if(timeLeft <= 10) {
+      document.getElementById('progressBar').style.background = 'linear-gradient(90deg,#ff3b5c,#ff8c00)';
+      document.getElementById('timerDisplay').style.color = '#ff3b5c';
+      document.getElementById('timerDisplay').style.animation = 'countPulse .5s ease-in-out infinite';
+    }
+
+    const elapsed = (Date.now() - startTime) / 1000;
+    const cps = elapsed > 0 ? (likes / elapsed).toFixed(1) : '0.0';
+    document.getElementById('cpsDisplay').textContent = cps;
+
+    if(timeLeft <= 0) {
+      clearInterval(gameTimer);
+      showResult();
+    }
+  }, 1000);
+}
+
+// ===== LIKE HANDLER =====
+function handleLike() {
+  if(!gameStarted || timeLeft <= 0) return;
+  likes++;
+  document.getElementById('likeCount').textContent = likes;
+
+  // Sound
+  if(likes % 10 === 0) {
+    playMilestoneSound();
+  } else {
+    playLikeSound();
+  }
+
+  const btn = document.getElementById('likeBtn');
+  btn.classList.add('clicked');
+  setTimeout(() => btn.classList.remove('clicked'), 80);
+
+  showFloatingPlus();
+  if(likes % 10 === 0) heartBurst();
+}
+
+function showFloatingPlus() {
+  const wrap = document.querySelector('.like-btn-wrap');
+  const el = document.createElement('div');
+  el.className = 'float-count';
+  el.textContent = '+1';
+  el.style.left = (30 + Math.random()*40) + '%';
+  el.style.color = ['#fff','#ffd700','#00e5ff','#ff3b5c'][Math.floor(Math.random()*4)];
+  wrap.appendChild(el);
+  setTimeout(() => el.remove(), 600);
+}
+
+function heartBurst() {
+  for(let i=0;i<5;i++){
+    setTimeout(()=>{
+      const el = document.createElement('div');
+      el.style.cssText = `position:fixed;font-size:${20+Math.random()*20}px;pointer-events:none;z-index:50;left:${20+Math.random()*60}%;top:${30+Math.random()*40}%;animation:floatCount 1s ease forwards;`;
+      el.textContent = ['❤️','👍','💯','⚡','🔥'][Math.floor(Math.random()*5)];
+      document.body.appendChild(el);
+      setTimeout(()=>el.remove(),1000);
+    }, i*80);
+  }
+}
+
+// ===== RESULT =====
+function showResult() {
+  gameStarted = false;
+  document.getElementById('screenGame').style.display = 'none';
+  const sr = document.getElementById('screenResult');
+  sr.style.display = 'flex';
+
+  const cps = (likes / selectedTime).toFixed(1);
+  document.getElementById('finalScore').textContent = likes;
+  document.getElementById('finalCps').textContent = cps;
+  document.getElementById('resultTimeLabel').textContent = selectedTime;
+
+  // High score check
+  let isNewHs = false;
+  if(likes > highScore) {
+    highScore = likes;
+    localStorage.setItem('lc_hs', highScore);
+    isNewHs = true;
+  }
+  document.getElementById('finalBest').textContent = highScore;
+  document.getElementById('newHsBadge').style.display = isNewHs ? 'inline-flex' : 'none';
+
+  // Rank system
+  let rank, emoji, rankClass, shareMsg;
+  if(likes < 100) {
+    rank = 'Beginner 🐢'; emoji = '😅'; rankClass = 'rank-beginner';
+    shareMsg = `I clicked 👍 <strong>${likes} times</strong> in ${selectedTime} seconds! That's <strong>${cps} per second</strong>. Can you beat me? 😅`;
+  } else if(likes < 200) {
+    rank = 'Average 👌'; emoji = '😊'; rankClass = 'rank-average';
+    shareMsg = `I hit 👍 <strong>${likes} likes</strong> in ${selectedTime} seconds at <strong>${cps} CPS</strong>! Not bad... can you do better? 💪`;
+  } else if(likes < 300) {
+    rank = 'Fast! ⚡'; emoji = '😤'; rankClass = 'rank-fast';
+    shareMsg = `FAST FINGERS! 👍 <strong>${likes} likes</strong> in ${selectedTime} seconds! That's <strong>${cps} per second</strong>! Try to beat me! 🔥`;
+  } else if(likes < 450) {
+    rank = 'Insane! 🔥'; emoji = '🤯'; rankClass = 'rank-insane';
+    shareMsg = `INSANE! 🤯 <strong>${likes} likes</strong> in ${selectedTime} seconds at <strong>${cps} CPS</strong>! I'm on fire! 🔥 Can anyone beat this?!`;
+  } else {
+    rank = 'GOD MODE 👑'; emoji = '🏆'; rankClass = 'rank-god';
+    shareMsg = `👑 GOD MODE! <strong>${likes} likes</strong> in ${selectedTime} seconds at <strong>${cps} CPS</strong>! Someone stop me!! 🚀`;
+  }
+
+  document.getElementById('resultEmoji').textContent = emoji;
+  document.getElementById('rankBadge').textContent = rank;
+  document.getElementById('rankBadge').className = 'rank-badge ' + rankClass;
+  document.getElementById('shareText').innerHTML = shareMsg;
+
+  // Save to your real game history + check achievements
+  saveHistoryEntry(likes, selectedTime, parseFloat(cps));
+  checkAchievements(parseFloat(cps));
+
+  // Show how to play after result
+  document.getElementById('howToPlay').style.display = 'block';
+
+  launchConfetti();
+  playGameOverSound();
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+// ===== CONFETTI =====
+function launchConfetti() {
+  const colors = ['#1877f2','#ff3b5c','#ffd700','#00c853','#e040fb','#00e5ff','#ff8c00'];
+  for(let i=0;i<80;i++){
+    setTimeout(()=>{
+      const c = document.createElement('div');
+      c.className = 'confetti-piece';
+      c.style.cssText = `
+        left:${Math.random()*100}%;
+        top:-10px;
+        background:${colors[Math.floor(Math.random()*colors.length)]};
+        border-radius:${Math.random()>0.5?'50%':'2px'};
+        width:${6+Math.random()*10}px;
+        height:${6+Math.random()*10}px;
+        animation-duration:${1.5+Math.random()*2}s;
+        animation-delay:${Math.random()*0.5}s;
+      `;
+      document.body.appendChild(c);
+      setTimeout(()=>c.remove(), 3000);
+    }, i*30);
+  }
+}
+
+// ===== SHARE =====
+function shareResult() {
+  const cps = (likes / selectedTime).toFixed(1);
+  const text = `I clicked 👍 ${likes} times in ${selectedTime} seconds (${cps} CPS)! Can you beat me? 🔥 Try it at likecompetition.online`;
+  if(navigator.share) {
+    navigator.share({title:'Like Competition', text:text, url:'https://likecompetition.online'});
+  } else {
+    navigator.clipboard.writeText(text).then(()=>{
+      alert('✅ Score copied! Paste it anywhere to challenge your friends!');
+    });
+  }
+}
+
+// ===== RESTART =====
+function restartGame() {
+  likes = 0;
+  timeLeft = selectedTime;
+  gameStarted = false;
+  countVal = 10;
+
+  document.getElementById('screenResult').style.display = 'none';
+  document.getElementById('screenGame').style.display = 'none';
+  document.getElementById('screenCountdown').style.display = 'flex';
+  document.getElementById('howToPlay').style.display = 'none';
+
+  document.getElementById('countdownNum').textContent = '10';
+  document.getElementById('countdownNum').style.background = 'linear-gradient(135deg,#ff2d78,#a855f7,#00e5ff)';
+  document.getElementById('countdownNum').style.webkitBackgroundClip = 'text';
+  document.getElementById('likeCount').textContent = '0';
+  document.getElementById('timerDisplay').textContent = selectedTime;
+  document.getElementById('cpsDisplay').textContent = '0.0';
+  document.getElementById('progressBar').style.width = '100%';
+  document.getElementById('progressBar').style.background = 'linear-gradient(90deg,#ff2d78,#a855f7,#00e5ff)';
+  document.getElementById('timerDisplay').style.color = 'var(--red)';
+  document.getElementById('timerDisplay').style.animation = '';
+
+  updateHsDisplay();
+  runCountdown();
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+// ===== KEYBOARD =====
+document.addEventListener('keydown', (e) => {
+  if((e.code === 'Space' || e.code === 'Enter') && gameStarted && timeLeft > 0) {
+    e.preventDefault();
+    handleLike();
+  }
+});
+
+// ===== TOUCH =====
+const likeBtn = document.getElementById('likeBtn');
+if(likeBtn) {
+  likeBtn.addEventListener('touchstart', (e) => {
+    e.preventDefault();
+    handleLike();
+  }, {passive:false});
+}
+
+// ===== START =====
+runCountdown();
+</script>
+</body>
+</html>
